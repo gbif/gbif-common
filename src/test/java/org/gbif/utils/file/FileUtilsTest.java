@@ -71,6 +71,15 @@ public class FileUtilsTest {
   }
 
   @Test
+  public void testClasspathFileWithSpaceAndPlus() {
+    String path = "classpath/file with + sign.txt";
+    File file = FileUtils.getClasspathFile(path);
+    assertTrue(file.isFile(), file::toString);
+    assertEquals("file with + sign.txt", file.getName());
+    assertEquals(file.getAbsolutePath(), FileUtils.classpath2Filepath(path));
+  }
+
+  @Test
   public void humanReadableByteCountTest() {
     assertEquals("11 B", FileUtils.humanReadableByteCount(11, true));
     assertEquals("1.0 kB", FileUtils.humanReadableByteCount(1_000, true));

@@ -81,7 +81,7 @@ public final class FileUtils {
   }
 
   public static String classpath2Filepath(String path) {
-    return new File(ClassLoader.getSystemResource(path).getFile()).getAbsolutePath();
+    return getClasspathFile(path).getAbsolutePath();
   }
 
   public static InputStream classpathStream(String path) throws IOException {
@@ -197,7 +197,9 @@ public final class FileUtils {
   }
 
   public static File getClasspathFile(String path) {
-    return new File(ClassLoader.getSystemResource(path).getFile());
+    URL resource = ClassLoader.getSystemResource(path);
+    // Decode escapes in local paths without treating a literal '+' as a space.
+    return "file".equals(resource.getProtocol()) ? url2file(resource) : new File(resource.getFile());
   }
 
   public static InputStream getInputStream(File source) throws FileNotFoundException {

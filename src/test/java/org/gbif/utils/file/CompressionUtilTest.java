@@ -69,7 +69,7 @@ public class CompressionUtilTest {
     // relative path. Use classpath instead
     URL url = getClass().getClassLoader().getResource(path);
     if (url != null) {
-      f = new File(url.getFile());
+      f = org.gbif.utils.file.FileUtils.url2file(url);
     }
     return f;
   }

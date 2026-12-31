@@ -1,0 +1,1 @@
+Classpath resource for FileUtilsTest.
